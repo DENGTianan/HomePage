@@ -1,0 +1,375 @@
+#name{
+    color: rgb(35, 192, 212);
+}
+
+.skill-card {
+    transition: all 0.25s ease-in-out;
+    border: none;
+}
+
+/* hover效果 */
+.skill-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* 图片轻微放大 */
+.skill-card img {
+    transition: all 0.25s ease-in-out;
+}
+
+.skill-card:hover img {
+    transform: scale(1.05);
+}
+
+
+/* 图片蒙版 */
+.carousel-item {
+    position: relative;
+}
+
+.carousel-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    z-index: 1;
+}
+
+/* 让文字在overlay上面 */
+.carousel-caption {
+    z-index: 2;
+}
+
+/* mobile info block 优化 */
+.carousel-item .d-md-none {
+    margin-top: 0;
+}
+
+/* 窗口缩小后的文字block优化 */
+.mobile-caption {
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* .site-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+} */
+
+/* 手机模式：居中 */
+@media (max-width: 768px) {
+    .site-title {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+     .hero {
+        height: 200px;
+    }
+}
+
+.navbar .container {
+    position: relative;
+}
+
+.site-title {
+    position: absolute;
+    left: 50%;
+    top: 16px;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+}
+
+.navbar-toggler {
+    z-index: 1100;
+}
+
+/* 海报横幅 */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+}
+/* 蒙版 */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.4); /* 黑色40%透明 */
+    z-index: 1;
+}
+/* 文字 */
+.hero h2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+    color: white;
+
+    margin: 0;
+    text-align: center;
+}
+
+/* Research轮播图片 */
+.researchcarousel-item {
+    height: 300px;              /* 统一高度 */
+}
+
+.researchcarousel-item img {
+    height: 100%;
+    width: 100%;
+
+    object-fit: contain;       /* 关键：完整显示不裁剪 */
+}
+
+
+/* paper轮播 */
+.paper-section {
+    width: 100%;
+    padding: 60px 0;
+    overflow: hidden;
+}
+
+.paper-carousel {
+    position: relative;
+    width: 100%;
+    height: 420px;
+}
+
+.paper-card {
+    position: absolute;
+
+    width: 900;
+    height: 500px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 12px;
+    overflow: hidden;
+
+    transition: all 0.6s ease;
+
+    text-decoration: none;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* 图片 */
+.paper-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 蒙版 */
+.paper-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0,0,0,0.45);
+
+    transition: all 0.4s ease;
+}
+
+/* 当前卡片取消蒙版 */
+.paper-card.active::before {
+    background: rgba(0,0,0,0);
+}
+
+/* button */
+.paper-card button {
+    position: absolute;
+
+    bottom: 20px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border: none;
+    padding: 10px 18px;
+
+    border-radius: 30px;
+
+    background: white;
+
+    z-index: 10;
+
+    opacity: 0;
+    transition: all 0.3s ease;
+
+    cursor: pointer;
+}
+
+/* 当前卡片显示按钮 */
+.paper-card.active button {
+    opacity: 1;
+}
+
+/* 层叠效果 */
+.paper-card:nth-child(1) {
+    transform:
+        translate(-50%, -50%)
+        translateX(-240px)
+        scale(0.82);
+
+    z-index: 1;
+}
+
+.paper-card:nth-child(2) {
+    transform:
+        translate(-50%, -50%)
+        translateX(-120px)
+        scale(0.9);
+
+    z-index: 2;
+}
+
+.paper-card:nth-child(3) {
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+
+    z-index: 5;
+}
+
+.paper-card:nth-child(4) {
+    transform:
+        translate(-50%, -50%)
+        translateX(120px)
+        scale(0.9);
+
+    z-index: 2;
+}
+
+.paper-card:nth-child(5) {
+    transform:
+        translate(-50%, -50%)
+        translateX(240px)
+        scale(0.82);
+
+    z-index: 1;
+}
+
+
+.stack-prev,
+.stack-next {
+
+    position: absolute;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 20;
+
+    width: 50px;
+    height: 50px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.2);
+    color: white;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(6px);
+
+    transition: all 0.3s ease;
+}
+
+/* hover */
+.stack-prev:hover,
+.stack-next:hover {
+    background: rgba(255,255,255,0.35);
+}
+
+/* 左按钮 */
+.stack-prev {
+    left: 5%;
+}
+
+/* 右按钮 */
+.stack-next {
+    right: 5%;
+}
+
+
+.paper-btn {
+
+    position: absolute;
+
+    bottom: 20px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    padding: 10px 18px;
+
+    border-radius: 30px;
+
+    background: white;
+    color: #065964;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    z-index: 10;
+
+    opacity: 0;
+
+    transition: all 0.3s ease;
+}
+
+.paper-btn:hover {
+    background: #065964;
+    color: aliceblue;
+}
+
+/* 当前卡片显示 */
+.paper-card.active .paper-btn {
+    opacity: 1;
+}
+
+.map-container {
+    width: 100%;
+    height: 250px;   /* 想要多高就写这里 */
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
